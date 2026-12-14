@@ -18,16 +18,16 @@
                                     {{ end }}
                                 </span>
                             </aside>
-                            <span>By <a rel="author" href="{{ (index .Site.Data.authors .Params.author).link }}">{{ .Params.author }}</a></span>
+                            <span>By <a rel="author" href="{{ (index hugo.Data.authors .Params.author).link }}">{{ .Params.author }}</a></span>
                             <span>({{ .ReadingTime }} minutes read)</span>
                     </section>
 
                     <nav id="post-entries" class="fix">
-                        {{ if .NextPage }}
-                        <div class="nav-next fr"><a href="{{ .NextPage.RelPermalink }}" rel="next">{{ .NextPage.Title}}</a></div>
+                        {{ if .Next }}
+                        <div class="nav-next fr"><a href="{{ .Next.RelPermalink }}" rel="next">{{ .Next.Title}}</a></div>
                         {{ end }}
-                        {{ if .PrevPage }}
-                        <div class="nav-prev fl"><a href="{{ .PrevPage.RelPermalink }}" rel="prev">{{ .PrevPage.Title}}</a></div>
+                        {{ if .Prev }}
+                        <div class="nav-prev fl"><a href="{{ .Prev.RelPermalink }}" rel="prev">{{ .Prev.Title}}</a></div>
                         {{ end }}
                     </nav><!-- #post-entries -->
 
@@ -39,7 +39,7 @@
 
                 {{ if ne .Params.author "Arjen Schwarz"}}
                     <div class='ignoreme-update' style="margin-top: 1em; margin-bottom: 1em;">
-                    {{ (index .Site.Data.authors .Params.author).bio | safeHTML }}
+                    {{ (index hugo.Data.authors .Params.author).bio | safeHTML }}
                     </div>
                 {{ end }}
 

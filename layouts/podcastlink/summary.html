@@ -13,7 +13,7 @@
       </aside>
   </header>
   <section class="entry">
-      <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary }}{{ end }}</p>
+      <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
       {{ if .Params.AWSUGEmbed }}<iframe title="What’s New in September 2021" allowtransparency="true" height="150" width="100%"
         style="border: none; min-width: min(100%, 430px);" scrolling="no" data-name="pb-iframe-player"
         src="https://www.podbean.com/player-v2/?i={{ .Params.AWSUGEmbed }}&share=1&download=1&rtl=0&fonts=Arial&skin=1&font-color=&btn-skin=ff6d00"></iframe>{{end}}
