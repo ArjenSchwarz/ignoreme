@@ -12,7 +12,7 @@
                     {{ range $name, $taxonomy := .Site.Taxonomies.projects }}
                     {{ $urlname := $name | urlize }}
                         <li class="projectdetails">
-                          {{ range $key, $projectdetails := $.Site.Data.projects.details }}
+                          {{ range $key, $projectdetails := hugo.Data.projects.details }}
                           {{ if eq $key $urlname }}
                             <h2><a href="/projects/{{ $urlname }}">{{ $projectdetails.name }}</a></h2>
                             <p>{{ $projectdetails.description }}</p>

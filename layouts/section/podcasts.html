@@ -22,7 +22,7 @@
 
                               </header>
                               <section class="entry">
-                                  <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary }}{{ end }}</p>
+                                  <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
                               </section>
                               <footer class="post-more">
                                   <a class="button" href="{{ if .Params.overridelink }}{{ .Params.overridelink }}{{ else }}{{ .RelPermalink }}{{ end }}" title="More information">More information</a>

@@ -13,7 +13,7 @@
       </aside>
   </header>
   <section class="entry{{ if .Params.ogimage }} imagesummary{{end}}">
-      <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary }}{{ end }}</p>
+      <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
       {{ if .Params.ogimage }}<img src="{{ .Params.ogimage }}"/>{{end}}
   </section>
   <footer class="post-more">
