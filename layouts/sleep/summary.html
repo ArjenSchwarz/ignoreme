@@ -13,7 +13,7 @@
       </aside>
   </header>
   <section class="entry">
-      <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary }}{{ end }}</p>
+      <p>{{ if .Description }}{{.Description}}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ end }}</p>
       {{ if .Params.FrameEmbed }}<iframe width="100%" height="180" frameborder="no" scrolling="no" seamless src='{{ .Params.FrameEmbed }}'></iframe>{{end}}
   </section>
   <footer class="post-more">

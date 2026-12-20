@@ -9,9 +9,9 @@
 
             <div id="series">
                 <ul>
-                    {{ range $name, $taxonomy := .Site.Taxonomies.series }}
+                    {{ range $name, $taxonomy := .Site.Taxonomies.series }}{{ $name := $name | urlize }}
                         <li>
-                            <h2><a href="/series/{{ $name | urlize }}">{{ range $key, $value := $.Site.Data.series.conversion }}{{ if eq $key $name }}{{ $value }}{{ end }}{{ end }}</a></h2>
+                            <h2><a href="/series/{{ $name | urlize }}">{{ range $key, $value := hugo.Data.series.conversion }}{{ if eq $key $name }}{{ $value }}{{ end }}{{ end }}</a></h2>
                             <p class="meta">{{ $num := len $taxonomy.Pages }}{{ if eq $num 1 }} 1 Article {{ else }} {{ $num }} Articles{{ end }}</p>
                         </li>
                   {{ end }}

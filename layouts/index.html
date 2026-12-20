@@ -19,7 +19,7 @@
 
                 <div id="topics">
                     <ul>
-                        {{ range $name, $taxonomy := .Site.Taxonomies.categories }}
+                        {{ range $name, $taxonomy := .Site.Taxonomies.categories }}{{ $name := $name | urlize }}
                         <li>
                             <a href="/categories/{{ $name | urlize }}" title="{{ $name }}"><img src="/img/categories/category-{{ $name | urlize }}-130x130.jpg" height="98" width="130"></a>
                             <h1><a href="/categories/{{ $name | urlize }}" title="{{ $name }}">{{ $name }}</a></h1>

@@ -5,12 +5,17 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v7
     - name: Set up Hugo
-      uses: peaceiris/actions-hugo@v2.4.13
-      with:
-        hugo-version: '0.92.0'
-        extended: true
+      # Installs the latest Hugo release. The "withdeploy" build is needed for
+      # `hugo deploy`, which the standard and extended builds no longer include.
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release download --repo gohugoio/hugo --pattern 'hugo_withdeploy_*_linux-amd64.tar.gz' --output "$RUNNER_TEMP/hugo.tar.gz"
+        tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+        sudo install "$RUNNER_TEMP/hugo" /usr/local/bin/hugo
+        hugo version
     - name: Build Hugo
       run: hugo
     - name: Deploy to Test S3

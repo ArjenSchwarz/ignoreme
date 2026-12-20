@@ -1,0 +1,31 @@
+{{- /*
+  Replaces Hugo's embedded "tweet" shortcode, which was removed in v0.156.0,
+  so existing posts keep working without changes.
+
+  {{< tweet user="someone" id="1234567890" >}}
+
+  Fetches the embed HTML at build time. If that fails (deleted tweet, no
+  network) the build continues and a plain link is rendered instead.
+*/ -}}
+{{- $user := .Get "user" -}}
+{{- $id := .Get "id" -}}
+{{- if not (and $user $id) -}}
+  {{- errorf "tweet shortcode: both user and id are required (%s)" .Position -}}
+{{- end -}}
+{{- $url := printf "https://x.com/%s/status/%s" $user $id -}}
+{{- $request := printf "https://publish.x.com/oembed?%s" (querify "url" $url "dnt" site.Config.Privacy.X.EnableDNT) -}}
+{{- $html := "" -}}
+{{- with try (resources.GetRemote $request) -}}
+  {{- with .Err -}}
+    {{- warnf "tweet shortcode: could not fetch %s: %s" $url . -}}
+  {{- else with .Value -}}
+    {{- $html = (. | transform.Unmarshal).html -}}
+  {{- else -}}
+    {{- warnf "tweet shortcode: no embed returned for %s (%s)" $url $.Position -}}
+  {{- end -}}
+{{- end -}}
+{{- with $html -}}
+  {{- . | safeHTML -}}
+{{- else -}}
+  <p><a href="{{ $url }}">{{ $url }}</a></p>
+{{- end -}}

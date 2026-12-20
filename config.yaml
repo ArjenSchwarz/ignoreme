@@ -1,14 +1,8 @@
 ---
 baseurl: "https://ig.nore.me/"
 title: "ig.nore.me"
-preserveTaxonomyNames: true
-LanguageCode: en
-Author:
-  Name: Arjen Schwarz
-  Email: arjen@ig.nore.me
-  TwitterPage: "https://www.twitter.com/ArjenSchwarz"
-  Avatar: "https://ig.nore.me/img/profilepic_arjen_2018_square.jpg"
-  GitHub: "ArjenSchwarz"
+capitalizeListTitles: false
+locale: en
 permalinks:
   posts: /:year/:month/:slug/
   linkposts: /:year/:month/:slug/
@@ -18,6 +12,12 @@ permalinks:
   weeklynotes: /weekly-notes/:slug/
   sleep: /sleep/:slug
 params:
+  author:
+    name: Arjen Schwarz
+    email: arjen@ig.nore.me
+    twitterpage: "https://www.twitter.com/ArjenSchwarz"
+    avatar: "https://ig.nore.me/img/profilepic_arjen_2018_square.jpg"
+    github: "ArjenSchwarz"
   Subtitle: "Connecting the dots"
   mainSections: [posts, presentations, videos, weeklynotes, linkposts, sleep, podcastlink]
 taxonomies:
@@ -26,10 +26,13 @@ taxonomies:
   project: "projects"
   authors: "authors"
 MetaDataFormat: yaml
-disqusShortname: ignoreme
+services:
+  disqus:
+    shortname: ignoreme
 pygmentsCodeFences: true
 pygmentsStyle: native
-Paginate: 15
+pagination:
+  pagerSize: 15
 outputFormats:
   jsonfeed:
     mediaType: "application/json"
@@ -94,13 +97,10 @@ related:
     - name: categories
       weight: 50
 privacy:
-  twitter:
+  x:
     enableDNT: true
   youtube:
     privacyEnhanced: true
-module:
-  imports:
-    path: "github.com/bep/hugo-github/repo"
 deployment:
   order:
     -".jpg$"

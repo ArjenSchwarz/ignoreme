@@ -1,0 +1,29 @@
+{{- /*
+  Embeds a standalone HTML diagram from static/diagrams/ in an iframe.
+
+  {{< diagram "my-diagram.html" >}}
+  {{< diagram src="my-diagram.html" height="600" title="Request flow" link="Open the diagram" >}}
+
+  src    file (or folder/index.html) under static/diagrams/
+  height fixed height in px; omit to size the iframe to the diagram
+  title  accessible name for the iframe
+  link   text of the link below the diagram, which also serves feed readers
+*/ -}}
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- if not $src -}}
+  {{- errorf "diagram shortcode: no file given in %s" .Position -}}
+{{- end -}}
+{{- if not (fileExists (printf "static/diagrams/%s" $src)) -}}
+  {{- errorf "diagram shortcode: static/diagrams/%s not found (%s)" $src .Position -}}
+{{- end -}}
+{{- $path := printf "diagrams/%s" $src -}}
+{{- $height := .Get "height" -}}
+<div class="diagram-embed">
+<iframe class="diagram-frame" src="{{ $path | relURL }}" title="{{ .Get "title" | default "Interactive diagram" }}" loading="lazy" style="width: 100%; height: {{ $height | default "480" }}px; border: 0;"{{ if not $height }} data-autosize{{ end }}></iframe>
+<p class="diagram-link"><a href="{{ $path | absURL }}">{{ .Get "link" | default "Open diagram full screen" }}</a></p>
+</div>
+{{- if not (.Page.Scratch.Get "diagramScript") -}}
+{{- .Page.Scratch.Set "diagramScript" true -}}
+{{- $script := resources.Get "js/diagram.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" defer></script>
+{{- end -}}
